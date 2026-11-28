@@ -410,23 +410,38 @@
       gap: 8px;
     }
 
+    .png-export-row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 10px;
+      align-items: stretch;
+      margin-bottom: 12px;
+    }
+
+    @media (max-width: 560px) {
+      .png-export-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
     .btn-main-export {
       width: 100%;
+      height: 100%;
       display: flex;
       align-items: center;
       justify-content: center;
       gap: 10px;
-      padding: 14px 20px;
+      padding: 14px 18px;
       border-radius: 14px;
       border: 0;
       background: linear-gradient(135deg, var(--orange), var(--orange-2));
       color: white;
-      font-size: .98rem;
+      font-size: .96rem;
       font-weight: 800;
       cursor: pointer;
       box-shadow: 0 10px 24px rgba(232, 95, 30, 0.28);
       transition: transform .2s, box-shadow .2s, opacity .2s;
-      margin-bottom: 12px;
+      margin-bottom: 0;
     }
     .btn-main-export:hover {
       transform: translateY(-2px);
@@ -436,6 +451,49 @@
       opacity: .6;
       cursor: not-allowed;
       transform: none;
+    }
+
+    .export-scale-control {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 2px;
+      padding: 7px 12px;
+      border-radius: 14px;
+      border: 1px solid var(--input-border);
+      background: var(--input-bg);
+      min-width: 162px;
+      transition: border-color .2s, box-shadow .2s;
+    }
+    .export-scale-control:focus-within {
+      border-color: var(--orange);
+      box-shadow: 0 0 0 3px rgba(241, 134, 31, 0.22);
+    }
+    .scale-control-label {
+      font-size: .67rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: .05em;
+      color: var(--text-muted);
+      line-height: 1.1;
+    }
+    .scale-select {
+      width: 100%;
+      border: 0;
+      background: transparent;
+      color: var(--text);
+      font-family: inherit;
+      font-size: .86rem;
+      font-weight: 800;
+      padding: 2px 0;
+      cursor: pointer;
+    }
+    .scale-select:focus {
+      outline: none;
+    }
+    .scale-select option {
+      background: var(--bg-soft);
+      color: var(--text);
     }
 
     .pdf-actions-row {
@@ -542,15 +600,18 @@
     }
 
     .wifi-card-badge {
+      --detail-scale: 1;
       width: 100%;
       max-width: 440px;
+      min-height: 622px;
       aspect-ratio: 1 / 1.414; /* Standard A-series aspect ratio */
       border-radius: 28px;
-      padding: 30px 26px 24px;
+      padding: 28px 24px 22px;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: space-between;
+      gap: 6px;
       position: relative;
       overflow: hidden;
       box-shadow: 0 25px 60px rgba(0,0,0,0.18), 0 4px 16px rgba(0,0,0,0.06);
@@ -623,30 +684,33 @@
       margin-top: 6px;
     }
     .card-logo-svg {
-      height: 48px;
+      height: calc(48px * (1 + (var(--detail-scale, 1) - 1) * 0.35));
       width: auto;
-      max-width: 220px;
+      max-width: 240px;
       display: block;
+      transition: height .2s ease;
     }
 
     .card-header-text {
       text-align: center;
-      margin-top: 8px;
-      margin-bottom: 6px;
+      margin-top: 6px;
+      margin-bottom: 4px;
+      width: 100%;
     }
     .card-eyebrow {
-      font-size: .68rem;
+      font-size: calc(.68rem * var(--detail-scale, 1));
       font-weight: 800;
       letter-spacing: .12em;
       text-transform: uppercase;
       color: var(--orange);
     }
     .card-title {
-      font-size: 1.15rem;
+      font-size: calc(1.15rem * var(--detail-scale, 1));
       font-weight: 900;
       letter-spacing: -.02em;
       margin: 2px 0 0;
-      line-height: 1.2;
+      line-height: 1.22;
+      overflow-wrap: anywhere;
     }
 
     .card-cta-banner {
@@ -655,35 +719,37 @@
       justify-content: center;
       gap: 7px;
       text-align: center;
-      padding: 6px 12px;
-      border-radius: 999px;
-      margin: 4px 0 10px;
-      font-size: .74rem;
+      padding: calc(6px * var(--detail-scale, 1)) calc(12px * var(--detail-scale, 1));
+      border-radius: 20px;
+      margin: 2px 0 6px;
+      font-size: calc(.74rem * var(--detail-scale, 1));
+      line-height: 1.28;
       font-weight: 700;
       background: rgba(241, 134, 31, 0.12);
       color: var(--orange-2);
       border: 1px solid rgba(241, 134, 31, 0.22);
-      max-width: 95%;
+      max-width: 98%;
     }
     .card-cta-banner svg {
-      width: 14px;
-      height: 14px;
+      width: calc(14px * var(--detail-scale, 1));
+      height: calc(14px * var(--detail-scale, 1));
       fill: currentColor;
       flex-shrink: 0;
     }
 
     /* QR Code Display Container */
     .qr-backdrop {
-      width: min(240px, 64vw);
-      height: min(240px, 64vw);
+      width: calc(min(240px, 64vw) - (var(--detail-scale, 1) - 1) * 115px);
+      height: calc(min(240px, 64vw) - (var(--detail-scale, 1) - 1) * 115px);
       border-radius: 20px;
       padding: 12px;
       display: flex;
       align-items: center;
       justify-content: center;
       position: relative;
-      margin-bottom: 12px;
-      transition: background-color .3s;
+      margin-bottom: 6px;
+      transition: background-color .3s, width .2s ease, height .2s ease;
+      flex-shrink: 0;
     }
     #preview-qr-canvas {
       width: 100%;
@@ -696,59 +762,66 @@
     .credentials-box {
       width: 100%;
       border-radius: 16px;
-      padding: 12px 16px;
-      margin-bottom: 8px;
+      padding: calc(11px * var(--detail-scale, 1)) calc(15px * var(--detail-scale, 1));
+      margin-bottom: 4px;
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: calc(7px * var(--detail-scale, 1));
     }
     .cred-row {
       display: flex;
-      align-items: center;
+      align-items: baseline;
       justify-content: space-between;
-      gap: 8px;
-      font-size: .84rem;
+      flex-wrap: wrap;
+      gap: 3px 8px;
+      font-size: calc(.84rem * var(--detail-scale, 1));
     }
     .cred-label {
       font-weight: 700;
       text-transform: uppercase;
-      font-size: .70rem;
+      font-size: calc(.70rem * var(--detail-scale, 1));
       letter-spacing: .05em;
       display: flex;
       align-items: center;
       gap: 5px;
+      flex-shrink: 0;
     }
     .cred-val {
       font-weight: 800;
-      font-size: .90rem;
-      max-width: 65%;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+      font-size: calc(.90rem * var(--detail-scale, 1));
+      line-height: 1.25;
+      max-width: 100%;
+      margin-left: auto;
+      white-space: normal;
+      overflow-wrap: anywhere;
       text-align: right;
     }
     .cred-val.mono {
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
     }
     .cred-security-badge {
-      font-size: .65rem;
+      font-size: calc(.65rem * var(--detail-scale, 1));
       font-weight: 800;
       background: rgba(241, 134, 31, 0.16);
       color: var(--orange-2);
-      padding: 2px 7px;
+      padding: calc(2px * var(--detail-scale, 1)) calc(7px * var(--detail-scale, 1));
       border-radius: 6px;
       letter-spacing: .02em;
+      margin-left: auto;
     }
 
     /* Card Footer */
     .card-footer {
       width: 100%;
       text-align: center;
-      font-size: .70rem;
+      font-size: calc(.70rem * var(--detail-scale, 1));
+      line-height: 1.3;
       color: #94a3b8;
       border-top: 1px solid var(--card-border);
       padding-top: 8px;
       display: flex;
+      flex-wrap: wrap;
+      gap: 4px 10px;
       justify-content: space-between;
       align-items: center;
     }
@@ -1134,13 +1207,24 @@
               <span>📥</span> Baixar e Compartilhar
             </div>
 
-            <!-- Download PNG Button (2480x3508 px) -->
-            <button type="button" class="btn-main-export" id="btn-download-png">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>
-              <span>Baixar Imagem PNG em Alta Resolução</span>
-            </button>
-            <div class="form-hint" style="text-align:center; margin-top:-6px; margin-bottom:16px;">
-              Formato rasterizado com <strong>2480 x 3508 pixels</strong> (300 DPI / Proporção A4).
+            <!-- Download PNG Button (Fixed 2480x3508 px) + Content Scale Selector -->
+            <div class="png-export-row">
+              <button type="button" class="btn-main-export" id="btn-download-png">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>
+                <span>Baixar Imagem PNG em Alta Resolução</span>
+              </button>
+
+              <div class="export-scale-control" title="Amplia o tamanho dos textos e detalhes internos mantendo 2480 x 3508 pixels">
+                <label class="scale-control-label" for="select-content-scale">Escala de Detalhes</label>
+                <select id="select-content-scale" class="scale-select" aria-label="Escala dos textos e detalhes na placa">
+                  <option value="1" selected>100% (Padrão)</option>
+                  <option value="1.15">115% (Maior)</option>
+                  <option value="1.3">130% (Extra Grande)</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-hint" style="text-align:center; margin-top:-4px; margin-bottom:16px;">
+              Formato rasterizado fixo em <strong>2480 x 3508 pixels</strong> (300 DPI / Proporção A4).
             </div>
 
             <!-- PDF Format Buttons -->
@@ -1302,7 +1386,8 @@
       cardTheme: "light", // 'light' or 'dark'
       qrStyle: "extra-rounded", // 'extra-rounded' (fluid QRPlus), 'rounded', 'dots', 'squares'
       showPassword: true,
-      subtitle: "Wi-Fi de Alta Velocidade Citronet"
+      subtitle: "Wi-Fi de Alta Velocidade Citronet",
+      contentScale: 1 // 1, 1.15, or 1.3 (scales text/details inside fixed 2480x3508 export)
     };
 
     // DOM Elements
@@ -1318,6 +1403,7 @@
     const segSecurity = document.getElementById("seg-security");
     const segCardTheme = document.getElementById("seg-card-theme");
     const segQrStyle = document.getElementById("seg-qr-style");
+    const selectContentScale = document.getElementById("select-content-scale");
 
     // Preview elements
     const wifiCardBadge = document.getElementById("wifi-card-badge");
@@ -1443,8 +1529,8 @@
       const isDark = options.isDarkCard ?? (state.cardTheme === "dark");
       const qrStyle = options.qrStyle || state.qrStyle;
 
-      // Color scheme
-      const dataColor = isDark ? "#ffffff" : "#24292e";
+      // Color scheme: pure black data modules on light theme, crisp white on dark theme, with brand orange finder patterns
+      const dataColor = isDark ? "#FFFFFF" : "#000000";
       const finderOuterColor = "#f1861f"; // Citronet primary orange
       const finderInnerColor = "#e85f1e"; // Citronet flame orange
 
@@ -1541,6 +1627,7 @@
       state.hidden = checkHidden.checked;
       state.showPassword = checkShowPassword.checked;
       state.subtitle = inputSubtitle.value || "Wi-Fi de Alta Velocidade Citronet";
+      state.contentScale = Number(selectContentScale ? selectContentScale.value : 1) || 1;
 
       badgeCardTitle.textContent = state.subtitle;
       badgeValSsid.textContent = state.ssid;
@@ -1559,6 +1646,7 @@
       }
 
       wifiCardBadge.className = `wifi-card-badge theme-${state.cardTheme}`;
+      wifiCardBadge.style.setProperty("--detail-scale", String(state.contentScale));
 
       const payload = getWifiPayload();
       renderQrToCanvas(previewCanvas, payload, {
@@ -1567,11 +1655,88 @@
       });
     }
 
+    // Wrap text into lines fitting maxWidth, gracefully breaking unspaced tokens (e.g., long SSIDs/passwords)
+    function wrapCanvasLines(ctx, text, maxWidth) {
+      const normalized = String(text || "").trim();
+      if (!normalized) return [""];
+
+      const words = normalized.split(/\s+/);
+      const lines = [];
+      let currentLine = "";
+
+      const pushTokenWithCharBreak = (token) => {
+        let chunk = "";
+        for (const ch of token) {
+          const nextChunk = chunk + ch;
+          if (chunk && ctx.measureText(nextChunk).width > maxWidth) {
+            lines.push(chunk);
+            chunk = ch;
+          } else {
+            chunk = nextChunk;
+          }
+        }
+        return chunk;
+      };
+
+      for (const word of words) {
+        if (!currentLine) {
+          if (ctx.measureText(word).width <= maxWidth) {
+            currentLine = word;
+          } else {
+            currentLine = pushTokenWithCharBreak(word);
+          }
+        } else {
+          const testLine = currentLine + " " + word;
+          if (ctx.measureText(testLine).width <= maxWidth) {
+            currentLine = testLine;
+          } else {
+            lines.push(currentLine);
+            if (ctx.measureText(word).width <= maxWidth) {
+              currentLine = word;
+            } else {
+              currentLine = pushTokenWithCharBreak(word);
+            }
+          }
+        }
+      }
+
+      if (currentLine) {
+        lines.push(currentLine);
+      }
+      return lines;
+    }
+
+    // Fit and wrap text within maxWidth and maxLines, reducing font size slightly only when necessary
+    function fitAndWrapLines(ctx, text, fontWeight, baseSize, fontFamily, maxWidth, maxLines = 2, scale = 1) {
+      let fontSize = Math.round(baseSize * scale);
+      const minFontSize = Math.max(24, Math.round(baseSize * 0.72));
+      let lines = [];
+
+      while (fontSize >= minFontSize) {
+        ctx.font = `${fontWeight} ${fontSize}px ${fontFamily}`;
+        lines = wrapCanvasLines(ctx, text, maxWidth);
+        if (lines.length <= maxLines) {
+          return { lines, fontSize };
+        }
+        fontSize -= 2;
+      }
+
+      // Clamp to maxLines with ellipsis only if text exceeds maxLines even at minFontSize
+      ctx.font = `${fontWeight} ${minFontSize}px ${fontFamily}`;
+      lines = wrapCanvasLines(ctx, text, maxWidth).slice(0, maxLines);
+      let last = lines[maxLines - 1] || "";
+      while (ctx.measureText(last + "…").width > maxWidth && last.length > 2) {
+        last = last.slice(0, -1);
+      }
+      lines[maxLines - 1] = last + "…";
+      return { lines, fontSize: minFontSize };
+    }
+
     /* ---------------------------------------------------------------------
        HIGH-RESOLUTION 2480x3508 CANVAS COMPOSITOR (300 DPI A4)
-       - Proportional scaling matching the live preview card layout
-       - Fills the 2480x3508 canvas with elegant, professional print margins
-       - Expansive QR code (1480px box) and readable, bold credentials box
+       - Always renders to fixed 2480x3508 canvas dimensions (A4 300 DPI)
+       - Applies state.contentScale to typography, labels, badges, and internal proportions
+       - Wraps/stacks long text dynamically so nothing clips or overflows
     --------------------------------------------------------------------- */
     async function createHighResExportCanvas(width = 2480, height = 3508) {
       const canvas = document.createElement("canvas");
@@ -1579,13 +1744,15 @@
       canvas.height = height;
       const ctx = canvas.getContext("2d");
       const isDark = state.cardTheme === "dark";
+      const scale = Number(state.contentScale) || 1;
 
-      // Card outer frame and dimensions (fills 95% of canvas with uniform 60px print bleed)
+      // Card outer frame and dimensions (fixed 2480x3508 page with uniform 60px print bleed)
       const cardMargin = 60;
       const cardX = cardMargin;
       const cardY = cardMargin;
       const cardW = width - (cardMargin * 2); // 2360px
       const cardH = height - (cardMargin * 2); // 3388px
+      const cardBottom = cardY + cardH; // 3448px
       const cardRadius = 140;
 
       // Inner content width (leaving 140px lateral card padding on each side)
@@ -1668,7 +1835,7 @@
       ctx.fillRect(cardX, cardY, cardW, 40);
       ctx.restore();
 
-      // 3. Render Citronet Logo
+      // 3. Render Citronet Logo (gently scales with contentScale)
       const logoSvg = document.getElementById("badge-citronet-logo").cloneNode(true);
       const logoStyle = isDark ? ".logo-brand-text { fill: #ffffff; }" : ".logo-brand-text { fill: #2e3439; }";
       logoSvg.querySelector("style").textContent += logoStyle;
@@ -1681,69 +1848,182 @@
         img.src = svgDataUrl;
       });
 
-      const logoW = 760;
-      const logoH = Math.round(logoW * (343.62 / 586.69)); // 445px
+      const logoScale = 1 + (scale - 1) * 0.35;
+      const logoW = Math.round(760 * logoScale);
+      const logoH = Math.round(logoW * (343.62 / 586.69));
       const logoX = centerX - (logoW / 2);
-      const logoY = cardY + 110;
+      const logoY = cardY + 95;
       ctx.drawImage(logoImg, logoX, logoY, logoW, logoH);
 
-      // 4. Header Titles (Eyebrow + Card Title)
-      const eyebrowY = logoY + logoH + 55;
+      // 4. Header Titles (Eyebrow + Wrapped Card Subtitle)
+      const eyebrowSize = Math.round(40 * scale);
+      const eyebrowY = logoY + logoH + Math.round(48 * scale);
+      ctx.save();
       ctx.textAlign = "center";
       ctx.fillStyle = "#f1861f";
-      ctx.font = "800 40px Inter, sans-serif";
-      ctx.letterSpacing = "6px";
+      ctx.font = `800 ${eyebrowSize}px Inter, sans-serif`;
+      ctx.letterSpacing = `${Math.round(6 * scale)}px`;
       ctx.fillText("REDE WI-FI CITRONET", centerX, eyebrowY);
+      ctx.restore();
 
-      const titleY = eyebrowY + 75;
+      const titleFit = fitAndWrapLines(ctx, state.subtitle, "900", 76, "Inter, sans-serif", innerW - 40, 2, scale);
+      const titleLineHeight = Math.round(titleFit.fontSize * 1.18);
+      const titleStartY = eyebrowY + Math.round(70 * scale);
+
+      ctx.save();
+      ctx.textAlign = "center";
       ctx.fillStyle = isDark ? "#ffffff" : "#24292e";
-      ctx.font = "900 76px Inter, sans-serif";
+      ctx.font = `900 ${titleFit.fontSize}px Inter, sans-serif`;
       ctx.letterSpacing = "-1.5px";
-      ctx.fillText(state.subtitle, centerX, titleY);
+      titleFit.lines.forEach((line, idx) => {
+        ctx.fillText(line, centerX, titleStartY + (idx * titleLineHeight));
+      });
+      ctx.restore();
+      const titleBottomY = titleStartY + ((titleFit.lines.length - 1) * titleLineHeight);
 
-      // 5. Inviting Call-To-Action Banner (Pill with Wi-Fi icon)
-      const ctaY = titleY + 52;
-      const ctaW = Math.min(innerW, 1960);
-      const ctaH = 120;
+      // 5. Inviting Call-To-Action Banner (Wraps cleanly at larger contentScale)
+      const ctaText = "Aponte a câmera do seu celular para conectar automaticamente";
+      const iconPadLeft = Math.round(135 * scale);
+      const pillPadRight = Math.round(60 * scale);
+      const maxCtaTextW = innerW - iconPadLeft - pillPadRight;
+      const ctaFit = fitAndWrapLines(ctx, ctaText, "800", 46, "Inter, sans-serif", maxCtaTextW, 2, scale);
+
+      ctx.font = `800 ${ctaFit.fontSize}px Inter, sans-serif`;
+      const maxCtaLineW = Math.max(...ctaFit.lines.map(l => ctx.measureText(l).width));
+      const ctaW = Math.min(innerW, Math.max(Math.round(1820), maxCtaLineW + iconPadLeft + pillPadRight + 30));
+      const ctaLineHeight = Math.round(ctaFit.fontSize * 1.24);
+      const ctaH = Math.max(Math.round(116 * scale), (ctaFit.lines.length * ctaLineHeight) + Math.round(48 * scale));
       const ctaX = centerX - (ctaW / 2);
+      const ctaY = titleBottomY + Math.round(46 * scale);
 
       ctx.fillStyle = isDark ? "rgba(241, 134, 31, 0.16)" : "rgba(241, 134, 31, 0.12)";
       ctx.strokeStyle = "rgba(241, 134, 31, 0.28)";
       ctx.lineWidth = 3;
-      drawRoundRect(ctx, ctaX, ctaY, ctaW, ctaH, 60);
+      drawRoundRect(ctx, ctaX, ctaY, ctaW, ctaH, Math.min(64, Math.round(ctaH / 2)));
       ctx.fill();
       ctx.stroke();
 
-      // Draw Wi-Fi Icon Waves inside CTA Banner
-      const wifiIconX = ctaX + 78;
-      const wifiIconY = ctaY + 70;
+      // Draw Wi-Fi Icon Waves vertically centered inside CTA Banner
+      const wifiIconX = ctaX + Math.round(74 * Math.min(scale, 1.15));
+      const wifiIconY = ctaY + (ctaH / 2) + Math.round(14 * scale);
       ctx.strokeStyle = "#e85f1e";
       ctx.fillStyle = "#e85f1e";
-      ctx.lineWidth = 5;
+      ctx.lineWidth = Math.max(4, Math.round(5 * scale));
       ctx.lineCap = "round";
 
       ctx.beginPath();
-      ctx.arc(wifiIconX, wifiIconY, 32, -Math.PI * 0.75, -Math.PI * 0.25);
+      ctx.arc(wifiIconX, wifiIconY, 32 * scale, -Math.PI * 0.75, -Math.PI * 0.25);
       ctx.stroke();
 
       ctx.beginPath();
-      ctx.arc(wifiIconX, wifiIconY, 20, -Math.PI * 0.75, -Math.PI * 0.25);
+      ctx.arc(wifiIconX, wifiIconY, 20 * scale, -Math.PI * 0.75, -Math.PI * 0.25);
       ctx.stroke();
 
       ctx.beginPath();
-      ctx.arc(wifiIconX, wifiIconY - 2, 5, 0, Math.PI * 2);
+      ctx.arc(wifiIconX, wifiIconY - (2 * scale), 5 * scale, 0, Math.PI * 2);
       ctx.fill();
 
-      // CTA Text
+      // Draw CTA Text centered inside the text area of the pill
+      const ctaTextCenterX = ctaX + iconPadLeft + ((ctaW - iconPadLeft - pillPadRight) / 2);
+      const firstCtaBaseline = ctaY + ((ctaH - ((ctaFit.lines.length - 1) * ctaLineHeight)) / 2) + Math.round(ctaFit.fontSize * 0.34);
+      ctx.save();
       ctx.fillStyle = "#e85f1e";
-      ctx.font = "800 46px Inter, sans-serif";
+      ctx.font = `800 ${ctaFit.fontSize}px Inter, sans-serif`;
+      ctx.textAlign = "center";
       ctx.letterSpacing = "0px";
-      ctx.fillText("Aponte a câmera do seu celular para conectar automaticamente", centerX + 24, ctaY + 76);
+      ctaFit.lines.forEach((line, idx) => {
+        ctx.fillText(line, ctaTextCenterX, firstCtaBaseline + (idx * ctaLineHeight));
+      });
+      ctx.restore();
+      const ctaBottomY = ctaY + ctaH;
 
-      // 6. Draw High-Res QR Code Card Container (Prominent ~63% width)
-      const qrBoxSize = 1480;
+      // 6. Pre-measure Footer & Credentials Box to allocate exact QR space without clipping
+      ctx.letterSpacing = "0px";
+      const footerLeftText = "Citronet Telecom • Feito para ir além.";
+      const footerRightText = "citronet.opik.net • Atendimento: (84) 99169-5106";
+      const footerLeftSize = Math.round(44 * scale);
+      const footerRightSize = Math.round(38 * scale);
+
+      ctx.font = `900 ${footerLeftSize}px Inter, sans-serif`;
+      const footerLeftW = ctx.measureText(footerLeftText).width;
+      ctx.font = `700 ${footerRightSize}px Inter, sans-serif`;
+      const footerRightW = ctx.measureText(footerRightText).width;
+
+      const footerStacked = (footerLeftW + footerRightW + 60) > innerW;
+      const footerContentH = footerStacked
+        ? Math.round(62 * scale) + Math.round(52 * scale) + Math.round(14 * scale)
+        : Math.round(72 * scale);
+      const cardBottomPad = 64;
+      const footerLineY = cardBottom - cardBottomPad - footerContentH;
+
+      // Credentials Box Sizing & Wrapping
+      const isNoPass = state.security === "nopass";
+      const credBoxW = innerW; // 2080px
+      const credBoxX = centerX - (credBoxW / 2);
+      const credPadX = Math.round(72 * Math.min(scale, 1.12));
+      const credInnerW = credBoxW - (credPadX * 2);
+
+      const labelFontSize = Math.round(38 * scale);
+      const rowPadTopBottom = Math.round(34 * scale);
+      const inlineRowHeight = Math.round(138 * scale);
+
+      // Helper to measure a credential row (inline when fitting, stacked/wrapped when long or scaled)
+      const measureCredentialRow = (labelText, valueText, baseValSize, fontFamily, fontWeight) => {
+        ctx.font = `800 ${labelFontSize}px Inter, sans-serif`;
+        const labelW = ctx.measureText(labelText).width;
+
+        const targetValSize = Math.round(baseValSize * scale);
+        ctx.font = `${fontWeight} ${targetValSize}px ${fontFamily}`;
+        const singleValW = ctx.measureText(valueText).width;
+
+        if (labelW + singleValW + 50 <= credInnerW) {
+          return {
+            mode: "inline",
+            labelText,
+            lines: [valueText],
+            valSize: targetValSize,
+            fontFamily,
+            fontWeight,
+            height: inlineRowHeight
+          };
+        }
+
+        // Stacked wrapped layout when text is long or scaled up
+        const fit = fitAndWrapLines(ctx, valueText, fontWeight, baseValSize, fontFamily, credInnerW, 2, scale);
+        const valLineH = Math.round(fit.fontSize * 1.18);
+        const rowH = rowPadTopBottom + Math.round(labelFontSize * 1.15) + Math.round(18 * scale) + (fit.lines.length * valLineH) + Math.round(24 * scale);
+        return {
+          mode: "stacked",
+          labelText,
+          lines: fit.lines,
+          valSize: fit.fontSize,
+          valLineH,
+          fontFamily,
+          fontWeight,
+          height: rowH
+        };
+      };
+
+      const rowSsid = measureCredentialRow("📶  NOME DA REDE (SSID):", state.ssid, 62, "Inter, sans-serif", "900");
+      const displayPassText = state.showPassword ? (state.password || "(Sem senha)") : "•••••••• (Solicite)";
+      const rowPass = !isNoPass
+        ? measureCredentialRow("🔑  SENHA DO WI-FI:", displayPassText, 58, "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace", "800")
+        : null;
+      const rowSecHeight = inlineRowHeight;
+
+      const credRows = rowPass ? [rowSsid, rowPass] : [rowSsid];
+      const credBoxPadY = Math.round(18 * scale);
+      const credBoxH = credBoxPadY * 2 + credRows.reduce((sum, r) => sum + r.height, 0) + rowSecHeight;
+      const footerGap = Math.round(52 * Math.min(scale, 1.12));
+      const credBoxY = footerLineY - footerGap - credBoxH;
+
+      // 7. Draw High-Res QR Code Container (fits cleanly in remaining vertical room inside 2480x3508)
+      const minQrGapAbove = 38;
+      const minQrGapBelow = 42;
+      const availableForQr = credBoxY - ctaBottomY - minQrGapAbove - minQrGapBelow;
+      const qrBoxSize = Math.min(1480, Math.max(760, Math.floor(availableForQr)));
       const qrBoxX = centerX - (qrBoxSize / 2);
-      const qrBoxY = ctaY + ctaH + 50; // ~1200px
+      const qrBoxY = ctaBottomY + Math.round((credBoxY - ctaBottomY - qrBoxSize) / 2);
 
       ctx.save();
       ctx.shadowColor = isDark ? "rgba(0, 0, 0, 0.50)" : "rgba(46, 52, 57, 0.10)";
@@ -1760,8 +2040,8 @@
       drawRoundRect(ctx, qrBoxX, qrBoxY, qrBoxSize, qrBoxSize, 80);
       ctx.stroke();
 
-      // Render High-Res QR Matrix (1340x1340 px) with fluid connected modules
-      const qrSize = 1340;
+      // Render High-Res QR Matrix with fluid connected modules
+      const qrSize = Math.round(qrBoxSize * 0.905);
       const offscreenQr = document.createElement("canvas");
       offscreenQr.width = qrSize;
       offscreenQr.height = qrSize;
@@ -1773,13 +2053,7 @@
       const qrOffset = (qrBoxSize - qrSize) / 2;
       ctx.drawImage(offscreenQr, qrBoxX + qrOffset, qrBoxY + qrOffset, qrSize, qrSize);
 
-      // 7. Credentials Details Box directly below QR Code
-      const isNoPass = state.security === "nopass";
-      const credBoxY = qrBoxY + qrBoxSize + 55;
-      const credBoxW = innerW; // 2080px (stretching across inner card width)
-      const credBoxH = isNoPass ? 320 : 460;
-      const credBoxX = centerX - (credBoxW / 2);
-
+      // 8. Draw Credentials Details Box
       ctx.fillStyle = isDark ? "#20252b" : "#f8fafc";
       ctx.strokeStyle = isDark ? "rgba(255, 255, 255, 0.12)" : "rgba(46, 52, 57, 0.10)";
       ctx.lineWidth = 3;
@@ -1787,94 +2061,72 @@
       ctx.fill();
       ctx.stroke();
 
-      const credPadX = 75;
+      let currentRowTop = credBoxY + credBoxPadY;
 
-      // Row 1: SSID
-      const row1Y = credBoxY + (isNoPass ? 105 : 95);
-      ctx.textAlign = "left";
-      ctx.fillStyle = isDark ? "#94a3b8" : "#64748b";
-      ctx.font = "800 38px Inter, sans-serif";
-      ctx.fillText("📶  NOME DA REDE (SSID):", credBoxX + credPadX, row1Y);
+      credRows.forEach((row) => {
+        if (row.mode === "inline") {
+          const baselineY = currentRowTop + Math.round(row.height * 0.57);
+          ctx.textAlign = "left";
+          ctx.fillStyle = isDark ? "#94a3b8" : "#64748b";
+          ctx.font = `800 ${labelFontSize}px Inter, sans-serif`;
+          ctx.fillText(row.labelText, credBoxX + credPadX, baselineY);
 
-      // Truncate SSID if exceptionally long to prevent overflow
-      let displaySsid = state.ssid;
-      ctx.font = "900 62px Inter, sans-serif";
-      while (ctx.measureText(displaySsid).width > 1150 && displaySsid.length > 5) {
-        displaySsid = displaySsid.slice(0, -2) + "…";
-      }
-      ctx.textAlign = "right";
-      ctx.fillStyle = isDark ? "#ffffff" : "#1e293b";
-      ctx.fillText(displaySsid, credBoxX + credBoxW - credPadX, row1Y);
+          ctx.textAlign = "right";
+          ctx.fillStyle = isDark ? "#ffffff" : "#1e293b";
+          ctx.font = `${row.fontWeight} ${row.valSize}px ${row.fontFamily}`;
+          ctx.fillText(row.lines[0], credBoxX + credBoxW - credPadX, baselineY);
+        } else {
+          const labelBaselineY = currentRowTop + rowPadTopBottom + Math.round(labelFontSize * 0.8);
+          ctx.textAlign = "left";
+          ctx.fillStyle = isDark ? "#94a3b8" : "#64748b";
+          ctx.font = `800 ${labelFontSize}px Inter, sans-serif`;
+          ctx.fillText(row.labelText, credBoxX + credPadX, labelBaselineY);
 
-      // Row 2: Senha (if encrypted)
-      let row3Y = row1Y + 140;
-      if (!isNoPass) {
-        // Divider line between row 1 and 2
-        ctx.strokeStyle = isDark ? "rgba(255, 255, 255, 0.08)" : "rgba(46, 52, 57, 0.08)";
-        ctx.lineWidth = 2;
-        ctx.beginPath();
-        ctx.moveTo(credBoxX + credPadX, credBoxY + 155);
-        ctx.lineTo(credBoxX + credBoxW - credPadX, credBoxY + 155);
-        ctx.stroke();
-
-        const row2Y = credBoxY + 240;
-        ctx.textAlign = "left";
-        ctx.fillStyle = isDark ? "#94a3b8" : "#64748b";
-        ctx.font = "800 38px Inter, sans-serif";
-        ctx.fillText("🔑  SENHA DO WI-FI:", credBoxX + credPadX, row2Y);
-
-        let displayPass = state.showPassword ? (state.password || "(Sem senha)") : "•••••••• (Solicite)";
-        ctx.font = "800 58px ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace";
-        while (ctx.measureText(displayPass).width > 1150 && displayPass.length > 5) {
-          displayPass = displayPass.slice(0, -2) + "…";
+          const firstValBaselineY = labelBaselineY + Math.round(18 * scale) + Math.round(row.valSize * 0.92);
+          ctx.fillStyle = isDark ? "#ffffff" : "#1e293b";
+          ctx.font = `${row.fontWeight} ${row.valSize}px ${row.fontFamily}`;
+          row.lines.forEach((line, idx) => {
+            ctx.fillText(line, credBoxX + credPadX, firstValBaselineY + (idx * row.valLineH));
+          });
         }
-        ctx.textAlign = "right";
-        ctx.fillStyle = isDark ? "#ffffff" : "#1e293b";
-        ctx.fillText(displayPass, credBoxX + credBoxW - credPadX, row2Y);
 
-        // Divider line between row 2 and 3
-        ctx.beginPath();
-        ctx.moveTo(credBoxX + credPadX, credBoxY + 305);
-        ctx.lineTo(credBoxX + credBoxW - credPadX, credBoxY + 305);
-        ctx.stroke();
+        currentRowTop += row.height;
 
-        row3Y = credBoxY + 390;
-      } else {
-        // Divider line for open network
+        // Divider line after each row
         ctx.strokeStyle = isDark ? "rgba(255, 255, 255, 0.08)" : "rgba(46, 52, 57, 0.08)";
         ctx.lineWidth = 2;
         ctx.beginPath();
-        ctx.moveTo(credBoxX + credPadX, credBoxY + 175);
-        ctx.lineTo(credBoxX + credBoxW - credPadX, credBoxY + 175);
+        ctx.moveTo(credBoxX + credPadX, currentRowTop);
+        ctx.lineTo(credBoxX + credBoxW - credPadX, currentRowTop);
         ctx.stroke();
+      });
 
-        row3Y = credBoxY + 255;
-      }
-
-      // Row 3: Segurança / Criptografia
+      // Security / Encryption Row
+      const row3BaselineY = currentRowTop + Math.round(rowSecHeight * 0.58);
       ctx.textAlign = "left";
       ctx.fillStyle = isDark ? "#94a3b8" : "#64748b";
-      ctx.font = "800 38px Inter, sans-serif";
-      ctx.fillText("🛡️  CRIPTOGRAFIA:", credBoxX + credPadX, row3Y);
+      ctx.font = `800 ${labelFontSize}px Inter, sans-serif`;
+      ctx.fillText("🛡️  CRIPTOGRAFIA:", credBoxX + credPadX, row3BaselineY);
 
       // Security Badge Pill
       const secText = isNoPass ? "REDE ABERTA (SEM SENHA)" : (state.security === "WPA" ? "WPA/WPA2/WPA3" : state.security);
-      ctx.font = "800 38px Inter, sans-serif";
-      const badgeW = ctx.measureText(secText).width + 50;
-      const badgeH = 64;
+      const secFontSize = Math.round(38 * scale);
+      ctx.font = `800 ${secFontSize}px Inter, sans-serif`;
+      const badgePadX = Math.round(28 * scale);
+      const badgeW = ctx.measureText(secText).width + (badgePadX * 2);
+      const badgeH = Math.round(64 * scale);
       const badgeX = credBoxX + credBoxW - credPadX - badgeW;
-      const badgeY = row3Y - 45;
+      const badgeY = row3BaselineY - Math.round(badgeH * 0.72);
 
       ctx.fillStyle = isDark ? "rgba(241, 134, 31, 0.22)" : "rgba(241, 134, 31, 0.16)";
-      drawRoundRect(ctx, badgeX, badgeY, badgeW, badgeH, 16);
+      drawRoundRect(ctx, badgeX, badgeY, badgeW, badgeH, Math.round(16 * scale));
       ctx.fill();
 
       ctx.fillStyle = "#e85f1e";
       ctx.textAlign = "center";
-      ctx.fillText(secText, badgeX + (badgeW / 2), row3Y);
+      ctx.fillText(secText, badgeX + (badgeW / 2), row3BaselineY);
 
-      // 8. Footer Section
-      const footerLineY = credBoxY + credBoxH + 65;
+      // 9. Footer Section
       ctx.strokeStyle = isDark ? "rgba(255, 255, 255, 0.10)" : "rgba(46, 52, 57, 0.10)";
       ctx.lineWidth = 3;
       ctx.beginPath();
@@ -1882,16 +2134,29 @@
       ctx.lineTo(credBoxX + credBoxW, footerLineY);
       ctx.stroke();
 
-      const footerTextY = footerLineY + 68;
-      ctx.textAlign = "left";
-      ctx.fillStyle = "#f1861f";
-      ctx.font = "900 44px Inter, sans-serif";
-      ctx.fillText("Citronet Telecom • Feito para ir além.", credBoxX + 10, footerTextY);
+      if (!footerStacked) {
+        const footerTextY = footerLineY + Math.round(68 * scale);
+        ctx.textAlign = "left";
+        ctx.fillStyle = "#f1861f";
+        ctx.font = `900 ${footerLeftSize}px Inter, sans-serif`;
+        ctx.fillText(footerLeftText, credBoxX + 10, footerTextY);
 
-      ctx.textAlign = "right";
-      ctx.fillStyle = isDark ? "#94a3b8" : "#64748b";
-      ctx.font = "700 38px Inter, sans-serif";
-      ctx.fillText("citronet.opik.net • Atendimento: (84) 99169-5106", credBoxX + credBoxW - 10, footerTextY);
+        ctx.textAlign = "right";
+        ctx.fillStyle = isDark ? "#94a3b8" : "#64748b";
+        ctx.font = `700 ${footerRightSize}px Inter, sans-serif`;
+        ctx.fillText(footerRightText, credBoxX + credBoxW - 10, footerTextY);
+      } else {
+        const footerLine1Y = footerLineY + Math.round(62 * scale);
+        const footerLine2Y = footerLine1Y + Math.round(52 * scale);
+        ctx.textAlign = "center";
+        ctx.fillStyle = "#f1861f";
+        ctx.font = `900 ${footerLeftSize}px Inter, sans-serif`;
+        ctx.fillText(footerLeftText, centerX, footerLine1Y);
+
+        ctx.fillStyle = isDark ? "#94a3b8" : "#64748b";
+        ctx.font = `700 ${footerRightSize}px Inter, sans-serif`;
+        ctx.fillText(footerRightText, centerX, footerLine2Y);
+      }
 
       return canvas;
     }
@@ -2051,6 +2316,9 @@
     inputSubtitle.addEventListener("input", updatePreview);
     checkHidden.addEventListener("change", updatePreview);
     checkShowPassword.addEventListener("change", updatePreview);
+    if (selectContentScale) {
+      selectContentScale.addEventListener("change", updatePreview);
+    }
 
     togglePwBtn.addEventListener("click", () => {
       isPasswordMaskedInInput = !isPasswordMaskedInInput;
